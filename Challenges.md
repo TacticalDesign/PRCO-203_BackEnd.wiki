@@ -7,6 +7,9 @@ Challenges are what the challengers create, admins approve, and young people att
 * [API Calls](#api-calls)
   * [Find](#find)
   * [Edit](#edit)
+  * [New](#new)
+  * [Delete](#delete)
+  * [Search](#search)
 
 ## Properties
 Challenges have the following properties
