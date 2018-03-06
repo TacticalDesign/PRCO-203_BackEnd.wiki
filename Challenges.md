@@ -12,7 +12,7 @@ Challenges are what the challengers create, admins approve, and young people att
   * [Search](#search)
 
 ## Properties
-Challenges have the following properties
+Challenges have the following properties:
 ```json
 {
   "id": "23456789",
