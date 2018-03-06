@@ -1,7 +1,7 @@
 ## About
 Challenges are what the challengers create, admins approve, and young people attend.
 
-# Table of Contents
+## Table of Contents
 * [About](#about)
 * [Properties](#properties)
 * [API Calls](#api-calls)
