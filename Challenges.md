@@ -1,6 +1,13 @@
 ## About
 Challenges are what the challengers create, admins approve, and young people attend.
 
+# Table of Contents
+* [About](#About)
+* [Properties](#Properties)
+* [API Calls](#API Calls)
+  * [Find](#Find)
+  * [Edit](#Edit)
+
 ## Properties
 Challenges have the following properties
 ```json
