@@ -5,10 +5,10 @@ Admins are the moderators of the Challengers challenges and the Young People's p
 * [About](#about)
 * [Properties](#properties)
 * [API Calls](#api-calls)
-  * [Find](#find)
-  * [Edit](#edit)
   * [New](#new)
+  * [Edit](#edit)
   * [Delete](#delete)
+  * [Find](#find)
   * [Search](#search)
 
 ## Properties
@@ -70,7 +70,7 @@ Calls can also be made using the value `all`
 Incorrect `ID`s will not throw errors and will just be ignored - if there are no Admins at any of the given `ID`s then an empty array (`[]`) will be returned.
 
 ### Search
-To find a Admin without giving its ID a call can be made to query the Admins and return all relevant results. A query needs to be at least two characters long to match with any Admins. The query is given with the `search` keyword. Searches are not case-sensitive and all given results are ordered by relevancy with the most relevant first. Admins can match the query with their `firstName` and `surname`.
+To find a Admin without giving its `ID` a call can be made to query the Admins and return all relevant results. A query needs to be at least two characters long to match with any Admins. The query is given with the `search` keyword. Searches are not case-sensitive and all given results are ordered by relevancy with the most relevant first. Admins can match the query with their `firstName` and `surname`.
 ```
 /GetAdmins.php?search=Tob
 ```
