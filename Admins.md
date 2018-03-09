@@ -15,59 +15,59 @@ Admins are the moderators of the Challengers challenges and the Young People's p
 Admins have the following properties:
 ```json
 {  
-    "id":"6618014531",
-    "email":"tobysmith568@hotmail.co.uk",
-    "password":"234yujhgfder5678ijhgfr5678ikjhgdtgrhreh",
+    "id":"6718213224",
+    "email":"tobysmith568@gmail.com",
+    "password":"$2y$10$4nDLfsfys6GMKLpfqbtUtu6xrXKikPR3G9AIk0\/2fnhTxzaMBas9a",
     "firstName":"Toby",
     "surname":"Smith",
-    "image":"Data\/Photos/\6618014531.png"
+    "image":"Data\/UserPhotos\/6718213224.png"
 }
 ```
 > Note that passwords are hashed.
 
 ## API Calls
 
-### Find
-There are a few different ways to retrieve Admins from the API, to retrieve specific Admins a request can be sent containing their IDs using the keyword `find`.
+### New
+To create a Admin a call just needs to contain the properties to set, any unset properties will be null. If the creation is successful the call will return the newly created Admin object. The only properties which cannot be specified are the `ID` and the `image`.
 ```
-/GetAdmins.php?find=34567878
-/GetAdmins.php?find=34567878,348478,345578
+/GetAdmins.php?firstName=Toby&surname=Smith&email=tobysmith568@gmail.com
+```
+The above call creates the following Admin
+```json
+{  
+    "id":"6718213224",
+    "email":"tobysmith568@gmail.com",
+    "password":null,
+    "firstName":"Toby",
+    "surname":"Smith",
+    "image":"Data\/Photos/\6718213224.png"
+}	
+```
+
+### Edit
+To edit a pre-existing Admin their `ID` must be given using the keyword `edit`. If the `ID` cannot be found the call will return `false`. All the properties to be edited are also then given in any order, for example, to edit the `firstName` of a Admin a call might look like this.
+```
+/GetAdmins.php?edit=6718213224&firstName=Toby
+```
+The ID and the image the only properties of a Admin which cannot be edited. If the edit is successful the call will return the edited Admin object.
+
+### Delete
+To delete a Admin its `ID` needs to be given with the `delete` keyword. If the `ID` cannot be found then the call will return `false`. If successful, the call will return the now deleted Admin object.
+```
+/GetAdmins.php?delete=6718213224
+```
+
+### Find
+There are a few different ways to retrieve Admins from the API, to retrieve specific Admins a request can be sent containing their `ID`s using the keyword `find`.
+```
+/GetAdmins.php?find=6718213224
+/GetAdmins.php?find=6718213224,6718213916,6718213583
 ```
 Calls can also be made using the value `all`
 ```
 /GetAdmins.php?find=all
 ```
-Incorrect IDs will not throw errors and will just be ignored - if there are no Admins at any of the given IDs then an empty array (`[]`) will be returned.
-
-### Edit
-To edit a pre-existing Admin their ID must be given using the keyword `edit`. If the ID cannot be found the call will return `false`. All the properties to be edited are also then given in any order, for example, to edit the `firstName` of a Admin a call might look like this.
-```
-/GetAdmins.php?edit=6618014531&firstName=Toby
-```
-The ID is the only property of a Admin which cannot be edited. If the edit is successful the call will return the edited Admin object.
-
-### New
-To create a new Admin there is not a specific keyword for the ID like `find` or `edit`. This is because the API itself generates the ID. To create a Admin a call just needs to contain the properties to set, any unset properties will be null. If the creation is successful the call will return the newly created Admin object.
-```
-/GetAdmins.php?firstName=Toby&surname=Smith&email=tobysmith568@gmail.com
-```
-The above call creates the following challenge
-```json
-{  
-    "id":"6618014531",
-    "email":"tobysmith568@hotmail.co.uk",
-    "password":null,
-    "firstName":"Toby",
-    "surname":"Smith",
-    "image":"Data\/Photos/\6618014531.png"
-}	
-```
-
-### Delete
-To delete a Admin its ID needs to be given with the `delete` keyword. If the ID cannot be found then the call will return `false`. If successful, the call will return the now deleted Admin object.
-```
-/GetAdmins.php?delete=345678
-```
+Incorrect `ID`s will not throw errors and will just be ignored - if there are no Admins at any of the given `ID`s then an empty array (`[]`) will be returned.
 
 ### Search
 To find a Admin without giving its ID a call can be made to query the Admins and return all relevant results. A query needs to be at least two characters long to match with any Admins. The query is given with the `search` keyword. Searches are not case-sensitive and all given results are ordered by relevancy with the most relevant first. Admins can match the query with their `firstName` and `surname`.
