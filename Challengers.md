@@ -7,6 +7,8 @@ Challengers are the companies which set challenges for the Admins to approve and
 * [API Calls](#api-calls)
   * [New](#new)
   * [Edit](#edit)
+  * [Push](#push)
+  * [Pop](#pop)
   * [Delete](#delete)
   * [Find](#find)
   * [Search](#search)
