@@ -50,7 +50,7 @@ To create a new young person there is not a specific keyword for the `ID` like `
 ```
 /GetYoungPeople.php?firstName=Toby&surname=Smith&skills[]=Arty&skills[]=Musical
 ```
-The above call creates the following challenge
+The above call creates the following young person
 ```json
 {  
     "id":"6718232100",
@@ -94,9 +94,10 @@ The array properties of young people can also have elements popped from them wit
 ```
 
 ### Delete
-To delete a young person its `ID` needs to be given with the `delete` keyword. If the `ID` cannot be found then the call will return `false`. If successful, the call will return the now deleted young person object.
+To delete specific young people, their `ID`s need to be given with the `delete` keyword. If no matching `ID`s can be found then the call will return an empty array (`[]`). If successful, the call will return the now deleted young person objects.
 ```
 /GetYoungPeople.php?delete=6718232100
+/GetYoungPeople.php?delete=6718232100,6718232568,6718238935
 ```
 
 ### Find
