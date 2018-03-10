@@ -96,6 +96,13 @@ The array properties of challenges can also have elements popped from them with 
 /GetChallenges.php?push=6718225834&skills[]=Arty&skills[]=Musical
 ```
 
+### Delete
+To delete specific challenges, their `ID`s need to be given with the `delete` keyword. If no matching `ID`s can be found then the call will return an empty array (`[]`). If successful, the call will return the now deleted young person objects.
+```
+/GetChallenges.php?delete=6718225834
+/GetChallenges.php?delete=6718225834,6718225736,6718225985
+```
+
 ### Find
 There are a few different ways to retrieve challenges from the API, to retrieve specific challenges a request can be sent containing their IDs using the keyword `find`.
 ```
@@ -107,12 +114,6 @@ Calls can also be made using the value `all`
 /GetChallenges.php?find=all
 ```
 Incorrect `ID`s will not throw errors and will just be ignored - if there are no challenges at any of the given `ID`s then an empty array (`[]`) will be returned.
-
-### Delete
-To delete a challenge its `ID` needs to be given with the `delete` keyword. If the `ID` cannot be found then the call will return `false`. If successful, the call will return the now deleted challenge object.
-```
-/GetChallenges.php?delete=6718225834
-```
 
 ### Search
 To find a challenge without giving its `ID` a call can be made to query the challenges and return all relevant results. A query needs to be at least two characters long to match with any challenges. The query is given with the `search` keyword. Searches are not case-sensitive and all given results are ordered by relevancy with the most relevant first. Challenges can match the query with their `name`, `description`, `skills`, and `location`.
