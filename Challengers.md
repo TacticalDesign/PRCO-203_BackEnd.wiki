@@ -42,7 +42,7 @@ To create a challenger a call just needs to contain the properties to set, any u
 ```
 /GetChallengers.php?name=Devon Life&email=dave@devonlife.com&currentChallenges[]=2345678&currentChallenges[]=876543
 ```
-The above call creates the following challenge
+The above call creates the following challenger
 ```json
 {  
     "id":"6718214456",
@@ -88,9 +88,10 @@ The array properties of Challengers can also have elements popped from them with
 ```
 
 ### Delete
-To delete a challenger its `ID` needs to be given with the `delete` keyword. If the `ID` cannot be found then the call will return `false`. If successful, the call will return the now deleted challenger object.
+To delete specific challengers, their `ID`s need to be given with the `delete` keyword. If no matching `ID`s can be found then the call will return an empty array (`[]`). If successful, the call will return the now deleted young person objects.
 ```
 /GetChallengers.php?delete=6718214456
+/GetChallengers.php?delete=6718214456,6718214427,6718214591
 ```
 
 ### Find
