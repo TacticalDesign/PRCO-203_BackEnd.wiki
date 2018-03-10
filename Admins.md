@@ -52,9 +52,10 @@ To edit a pre-existing Admin their `ID` must be given using the keyword `edit`. 
 The ID and the image the only properties of a Admin which cannot be edited. If the edit is successful the call will return the edited Admin object.
 
 ### Delete
-To delete a Admin its `ID` needs to be given with the `delete` keyword. If the `ID` cannot be found then the call will return `false`. If successful, the call will return the now deleted Admin object.
+To delete specific admins, their `ID`s need to be given with the `delete` keyword. If no matching `ID`s can be found then the call will return an empty array (`[]`). If successful, the call will return the now deleted young person objects.
 ```
 /GetAdmins.php?delete=6718213224
+/GetAdmins.php?delete=6718213224,6718212658,6718213783
 ```
 
 ### Find
